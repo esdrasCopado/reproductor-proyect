@@ -1,0 +1,18 @@
+FROM node:22-alpine
+
+# Instalar ffmpeg
+RUN apk add --no-cache ffmpeg
+
+WORKDIR /usr/src/app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+# Solo el servicio que expone API necesita EXPOSE
+EXPOSE 3001
+
+# Comando por defecto (puede ser sobrescrito por docker-compose)
+CMD ["node", "src/server.js"]

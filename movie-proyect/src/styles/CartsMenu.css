@@ -1,0 +1,123 @@
+/* src/App.css */
+
+.card-grid {
+    display: grid;
+    /* CAMBIO CLAVE: Usamos un tamaño fijo para las columnas en pantallas grandes.
+       'auto-fit' creará tantas columnas de 305px como quepan.
+       Esto asegura que las columnas no se estiren más allá del tamaño de la tarjeta,
+       eliminando el espacio extra entre ellas. */
+    grid-template-columns: repeat(auto-fit, 305px); 
+    
+    gap: 10px; /* Espacio entre las tarjetas (ya lo habías ajustado) */
+    
+    padding: 20px; /* Relleno alrededor de la cuadrícula */
+    
+    /* ALINEAR A LA IZQUIERDA */
+    /* 'start' alinea el contenido del grid a la izquierda si hay espacio sobrante en la fila. */
+    justify-content: start; 
+    
+    /* Mantener un ancho máximo para que no se extienda demasiado en pantallas muy grandes */
+    max-width: 1300px; 
+    margin-left: 0; /* Asegura que el margen izquierdo sea 0 */
+    margin-right: auto; /* Empuja el contenedor a la izquierda dentro de su espacio disponible */
+}
+
+.card {
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    color: #f0f0f0;
+
+    /* Define el tamaño base para pantallas grandes */
+    width: 305px;
+    height: 172px;
+    /* min-width y min-height ya no son tan críticos aquí si el grid-template-columns
+       define el tamaño de las columnas de forma estricta, pero los mantenemos como seguridad. */
+    min-width: 195px;
+    min-height: 110px;
+
+    aspect-ratio: 305 / 172; /* Mantiene la relación de aspecto */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+}
+
+.card-image {
+    width: 100%;
+    height: 100%; /* La imagen ocupa la altura disponible dentro del `card` */
+    object-fit: cover;
+    border-bottom: 1px solid #333;
+}
+
+.card h3 {
+    font-size: 1.1em;
+    margin: 10px 10px 5px; /* Ajusta los márgenes para que quepa bien el texto */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- Media Queries para la Reducción de Tamaño --- */
+
+/* Cuando la pantalla es más pequeña (ej. tabletas y móviles) */
+@media (max-width: 768px) {
+    .card-grid {
+        /* CAMBIO CLAVE: Ajusta las columnas para que las tarjetas sean de 195px. */
+        grid-template-columns: repeat(auto-fit, 195px); 
+        gap: 10px; /* Mantener el espacio reducido */
+        padding: 15px;
+        justify-content: start; /* Asegurar alineación a la izquierda */
+        margin-left: 0;
+        margin-right: auto;
+    }
+
+    .card {
+        /* Fuerza el tamaño a los valores reducidos para pantallas más pequeñas */
+        width: 195px;
+        height: 110px;
+        aspect-ratio: 195 / 110; /* La misma relación de aspecto */
+    }
+
+    .card h3 {
+        font-size: 0.9em; /* Reduce el tamaño de la fuente */
+        margin: 8px 8px 4px;
+    }
+}
+
+/* Media query adicional para pantallas aún más pequeñas (móviles) */
+@media (max-width: 480px) {
+    .card-grid {
+        /* En móviles, una sola columna para que las tarjetas se apilen verticalmente.
+           Usamos '1fr' aquí para que la columna ocupe todo el ancho disponible. */
+        grid-template-columns: 1fr; 
+        padding: 10px;
+        gap: 10px;
+        justify-content: start; /* Asegurar alineación a la izquierda */
+        margin-left: 0;
+        margin-right: auto;
+    }
+
+    .card {
+        /* La tarjeta ocupa todo el ancho de su celda (1fr), pero no más de 195px.
+           Esto la hace fluida en pantallas muy pequeñas, pero con un límite de tamaño. */
+        width: 100%; 
+        max-width: 195px; 
+        height: auto; /* Dejar que la altura se ajuste con aspect-ratio */
+        aspect-ratio: 195 / 110; /* Mantener la relación de aspecto */
+        /* Centra la tarjeta dentro de su celda si la celda es más ancha que max-width.
+           Esto es útil si el grid-template-columns es 1fr y la pantalla es muy ancha. */
+        margin: 0 auto; 
+    }
+
+    .card-image {
+        /* Si la imagen necesita un ajuste visual adicional en esta resolución */
+    }
+}

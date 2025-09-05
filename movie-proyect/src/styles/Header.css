@@ -1,0 +1,92 @@
+/* src/styles/Header.css */
+
+header { /* O cualquier clase que apliques a tu elemento <header>, por ejemplo, si añades className="header" */
+  position: relative; /* Necesario para el posicionamiento absoluto de elementos hijos como la superposición */
+  width: 100%;
+  height: 98vh; /* Ajusta la altura según sea necesario, o usa un enfoque responsivo como aspect-ratio */
+  overflow: hidden; /* Asegura que la imagen no se salga */
+  display: flex; /* Para ayudar a alinear el contenido más tarde si es necesario */
+  align-items: flex-end; /* Alinea los elementos a la parte inferior */
+  padding-bottom: 50px; /* Espacio para la descripción desde la parte inferior */
+  color: white; /* Color de texto predeterminado para el contenido del encabezado */
+}
+
+header img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Asegura que la imagen cubra toda el área sin distorsión */
+  object-position: top center; /* Ajusta si una parte específica de la imagen debe ser visible */
+  z-index: 1; /* Coloca la imagen detrás de la superposición y el texto */
+}
+
+/* Superposición para la legibilidad del texto */
+header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Esto crea un degradado de transparente a negro en la parte inferior */
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0) 100%);
+  z-index: 2; /* Coloca la superposición encima de la imagen */
+}
+
+.Description {
+  position: relative; /* Importante: Hace que el contenido sea relativo para estar por encima de la superposición */
+  z-index: 3; /* Coloca el texto encima de la superposición */
+  top: -20%;
+  max-width: 800px; /* Limita el ancho del texto para la legibilidad */
+  padding: 0 40px; /* Relleno horizontal */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Añade una sombra sutil al texto */
+}
+
+.Description h1 {
+  font-size: 3.5em; /* Ajusta según sea necesario */
+  margin-bottom: 10px;
+  line-height: 1.1;
+}
+
+.Description p {
+  font-size: 1.2em; /* Ajusta según sea necesario */
+  line-height: 1.5;
+  margin-top: 0;
+}
+
+/* Opcional: Para pantallas más pequeñas, ajusta el tamaño */
+@media (max-width: 768px) {
+  .header {
+    height: 400px;
+    padding-bottom: 30px;
+  }
+
+  .Description {
+    padding: 0 20px;
+  }
+
+  .Description h1 {
+    font-size: 2.5em;
+  }
+
+  .Description p {
+    font-size: 1em;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    height: 300px;
+    padding-bottom: 20px;
+  }
+
+  .Description h1 {
+    font-size: 2em;
+  }
+
+  .Description p {
+    font-size: 0.9em;
+  }
+}

@@ -1,0 +1,309 @@
+ /* Elimina márgenes y relleno del body */
+ body,
+ html {
+   margin: 0;
+   padding: 0;
+   height: 100%;
+   font-family: 'Inter', sans-serif;
+   /* Fuente recomendada */
+ }
+
+ /* Contenedor principal que abarca toda la pantalla */
+ .fullscreen-video-container {
+   width: 100vw;
+   height: 100vh;
+   background-color: black;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   position: relative;
+   /* Muy importante para posicionar los controles */
+   overflow: hidden;
+   /* Asegura que nada se salga */
+ }
+
+ /* Estilo del video - Asegura que ocupe todo el contenedor */
+ .custom-video-player {
+   width: 100%;
+   height: 100%;
+   object-fit: contain;
+   /* O 'cover' si quieres que recorte pero llene toda la pantalla */
+ }
+
+ .back-button-container {
+   position: absolute;
+   top: 20px;
+   /* Espacio desde la parte superior */
+   left: 20px;
+   /* Espacio desde la izquierda */
+   z-index: 100;
+   /* Asegura que esté por encima de otros elementos */
+ }
+
+ /* Capa de superposición para los controles */
+ .custom-controls-overlay {
+   position: absolute;
+   /* Se posiciona sobre el video */
+   bottom: 0;
+   /* Ahora en la parte inferior */
+   left: 0;
+   width: 100%;
+   height: 100%;
+   /* Altura automática para el contenido */
+   display: flex;
+   flex-direction: column;
+   /* Para apilar la barra de progreso y los botones */
+   justify-content: flex-end;
+   /* Alinear contenido al final (abajo) */
+   align-items: center;
+   /* Centrar horizontalmente */
+   padding: 15px 20px;
+   /* Espacio a los lados y abajo */
+   pointer-events: none;
+   /* Permite clics a través de la capa por defecto */
+   transition: opacity 0.3s ease;
+   box-sizing: border-box;
+   /* Incluir padding en el ancho/alto */
+ }
+
+ /* Contenedor para los botones (Play/Pause y Siguiente) */
+ /* Eliminado: Usaremos directamente las clases de Tailwind en el JSX */
+ /* .custom-controls-overlay > div:last-of-type {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        } */
+
+ /* Hace que los botones sean clickeables */
+ .custom-controls-overlay button {
+   pointer-events: auto;
+   background: none;
+   border: none;
+   cursor: pointer;
+   padding: 10px;
+   border-radius: 50%;
+   /* Botones redondos */
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   transition: background-color 0.3s ease, transform 0.1s ease;
+   color: white;
+   /* Color de los iconos SVG */
+ }
+
+ .custom-controls-overlay button:hover {
+   /* background-color: rgba(255, 255, 255, 0.2);*/
+   /* Fondo al pasar el ratón */
+   transform: scale(1.25);
+   /* Pequeño efecto de escala */
+ }
+
+ /* Posicionamiento específico del botón de Play/Pause */
+ .play-pause-button {
+   /* Ajustado para estar en el centro de la fila de botones */
+ }
+
+ /* Estilo para el mensaje de alerta personalizado */
+ .custom-alert {
+   position: absolute;
+   top: 50%;
+   left: 50%;
+   transform: translate(-50%, -50%);
+   background-color: rgba(0, 0, 0, 0.8);
+   color: white;
+   padding: 20px 30px;
+   border-radius: 10px;
+   text-align: center;
+   z-index: 1000;
+   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+ }
+
+ .custom-alert button {
+   background-color: #007bff;
+   color: white;
+   border: none;
+   padding: 8px 15px;
+   border-radius: 5px;
+   cursor: pointer;
+   margin-top: 15px;
+   transition: background-color 0.3s ease;
+ }
+
+ .custom-alert button:hover {
+   background-color: #0056b3;
+ }
+
+ /* Información del episodio */
+ .episode-info {
+   color: white;
+   background-color: rgba(0, 0, 0, 0.6);
+   padding: 10px 15px;
+   border-radius: 8px;
+   font-size: 1rem;
+   z-index: 50;
+ }
+
+ /* Estilos para la barra de progreso */
+ .progress-bar-container {
+   width: 100%;
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   pointer-events: auto;
+ }
+
+ .time-display {
+   color: white;
+   font-size: 0.85em;
+   min-width: 45px;
+   text-align: center;
+ }
+
+ .progress-bar {
+   flex-grow: 1;
+   -webkit-appearance: none;
+   appearance: none;
+   height: 8px;
+   background: rgba(255, 255, 255, 0.3);
+   /* Color de la parte no progresada */
+   border-radius: 5px;
+   cursor: pointer;
+   outline: none;
+ }
+
+ /* Estilo del "pulgar" (thumb) de la barra de progreso para navegadores WebKit */
+ .progress-bar::-webkit-slider-thumb {
+   -webkit-appearance: none;
+   appearance: none;
+   width: 18px;
+   height: 18px;
+   background: #007bff;
+   border-radius: 50%;
+   cursor: grab;
+   box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+   transition: background 0.2s ease, transform 0.1s ease;
+   margin-top: -5px;
+   /* Ajuste para centrar verticalmente */
+ }
+
+ .progress-bar::-webkit-slider-thumb:active {
+   cursor: grabbing;
+   transform: scale(1.1);
+ }
+
+ /* Estilo del "pulgar" (thumb) de la barra de progreso para Firefox */
+ .progress-bar::-moz-range-thumb {
+   width: 18px;
+   height: 18px;
+   background: #007bff;
+   border-radius: 50%;
+   cursor: grab;
+   box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+   transition: background 0.2s ease, transform 0.1s ease;
+ }
+
+ .progress-bar::-moz-range-thumb:active {
+   cursor: grabbing;
+   transform: scale(1.1);
+ }
+
+ /* Estilo de la pista progresada para navegadores WebKit */
+ .progress-bar::-webkit-slider-runnable-track {
+   /* Usamos una variable CSS --progress para el relleno */
+   background: linear-gradient(to right, #007bff var(--progress, 0%), rgba(255, 255, 255, 0.3) var(--progress, 0%));
+   border-radius: 5px;
+   height: 8px;
+ }
+
+ /* Estilo de la pista progresada para Firefox */
+ .progress-bar::-moz-range-track {
+   background: rgba(255, 255, 255, 0.3);
+   border-radius: 5px;
+   height: 8px;
+ }
+
+ .progress-bar::-moz-range-progress {
+   background: #007bff;
+   /* Firefox necesita esto para el relleno */
+   border-radius: 5px;
+   height: 8px;
+ }
+
+ #buttons-container {
+   width: 100%;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   margin-top: 10px;
+   /* Espacio entre la barra de progreso y los botones */
+ }
+
+ .next-fullscreen-btn-container {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   /* Espacio entre los botones */
+ }
+
+ .play-pausa-btn-container {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   /* Espacio entre los botones */
+ }
+
+ /* NUEVO ESTILO: Botón de pantalla completa */
+ .fullscreen-button {
+   /* No necesita posicionamiento especial si está en el flexbox de controles */
+   /* Su tamaño y color ya están definidos por el SVG */
+ }
+
+.skip-intro-button, .next-auto-episode-button {
+  position: absolute;
+  bottom: 140px; /* Ajusta según el espacio deseado desde la parte inferior */
+  right: 20px; /* **¡CAMBIO AQUÍ!** Para la parte inferior derecha */
+  background-color: rgba(173, 171, 171, 0.8); /* Fondo blanco semitransparente */
+  color: #000; /* Texto negro */
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10; /* Asegura que esté por encima de otros elementos */
+  transition: background-color 0.3s ease; /* Efecto suave al pasar el ratón */
+}
+
+.skip-intro-button:hover {
+  background-color: rgba(255, 255, 255, 1); /* Fondo blanco sólido al pasar el ratón */
+}
+
+@keyframes fillFromLeft {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.next-auto-episode-button {
+  overflow: hidden; /* Necesario para que el ::before no se desborde */
+  z-index: 1; /* Asegura que el texto esté por encima del fondo animado */
+}
+
+.next-auto-episode-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background-color: rgba(255, 255, 255, 4);  /* Color del "relleno" */
+  animation: fillFromLeft 10s linear forwards; /* Cambia duración si quieres */
+  z-index: -1; /* Por debajo del texto del botón */
+}
+
+

@@ -1,0 +1,104 @@
+/* EpisodeListItem.css */
+
+/* Remove default list styling */
+li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+/* Style for the Link wrapper to make the whole item clickable */
+.EpisodeListItemLink {
+  text-decoration: none; /* Remove underline from the link */
+  color: inherit; /* Inherit text color from parent */
+  display: block; /* Make the link take up the full width of the list item */
+  margin: 12px 0; /* Apply vertical margin here instead of on .EpisodeList */
+}
+
+.EpisodeList {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 12px; /* Slightly more rounded corners */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Slightly softer and larger shadow */
+  padding: 20px; /* Increased padding for more breathing room */
+  gap: 20px; /* Increased gap between image and text */
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out; /* Smooth hover transition */
+  overflow: hidden; /* Ensures border-radius applies correctly with children */
+}
+
+.EpisodeList:hover {
+  transform: translateY(-5px); /* Lift effect on hover */
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15); /* Darker shadow on hover */
+}
+
+.Episode_image {
+  flex-shrink: 0; /* Prevents image from shrinking */
+  width: 280px; /* Fixed width for the image on larger screens */
+  height: 157px; /* Fixed height for a 16:9 aspect ratio */
+  border-radius: 8px; /* Rounded corners for the image */
+  overflow: hidden; /* Ensures image respects border-radius */
+}
+
+.Episode_image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures the image covers the area without distortion */
+  display: block; /* Removes extra space below image */
+}
+
+.Episode_info {
+  flex: 1; /* Allows the info section to take up remaining space */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Vertically center content if there's extra space */
+  gap: 6px; /* Slightly reduced gap for tighter text grouping */
+}
+
+.Episode_info h3 {
+  margin: 0;
+  font-size: 1.5rem; /* Slightly smaller, but still prominent title */
+  color: #333; /* Darker text for better readability */
+  line-height: 1.3; /* Improved line height for readability */
+}
+
+.Episode_info p {
+  margin: 0;
+  font-size: 0.95rem; /* Slightly larger text for duration */
+  color: #777; /* Softer color for duration */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .EpisodeList {
+    flex-direction: column; /* Stack elements vertically on small screens */
+    align-items: flex-start; /* Align content to the start */
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .Episode_image {
+    width: 100%; /* Image takes full width */
+    height: 180px; /* Adjust height for mobile viewing */
+  }
+
+  .Episode_info {
+    width: 100%; /* Info takes full width */
+    text-align: left; /* Ensure text aligns left */
+  }
+
+  .Episode_info h3 {
+    font-size: 1.3rem; /* Adjust title size for mobile */
+  }
+}
+
+@media (max-width: 480px) {
+  .Episode_image {
+    height: 150px; /* Further adjust height for very small screens */
+  }
+}

@@ -1,0 +1,212 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator erd {
+  provider = "prisma-erd-generator"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum MembershipType {
+  FREE
+  BASIC
+  PREMIUM
+  FAMILY
+}
+
+model User {
+  id            String   @id @default(cuid())
+  username      String   @unique
+  email         String   @unique
+  passwordHash String   
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  Profile       Profile[]
+  Admin         Admin?
+  Membership    UserMembership?
+}
+model Admin {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model UserMembership {
+  id          String   @id @default(cuid())
+  idUser      String   @unique
+  planId      String
+
+  startDate   DateTime @default(now())
+  endDate     DateTime
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user        User     @relation(fields: [idUser], references: [id], onDelete: Cascade)
+  plan        Plan     @relation(fields: [planId], references: [id])
+
+  @@map("UserMemberships")
+}
+
+model Plan {
+  id          String   @id @default(cuid())
+  type        MembershipType  @unique
+  price       Float
+  durationInDays Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  activeMemberships UserMembership[]
+  @@map("Plans")
+}
+
+model Movie  {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  portadaMenu String
+  portadaDetail String
+  src         String
+  duration    Int
+  intro_start Int
+  intro_end   Int
+  endCreditsStart Int?
+  releaseDate Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  watchHistory WatchHistory[]
+  favorites    Favorite[]
+  categories   CategoryOnMovie[]
+}
+
+model Serie {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  portadaMenu String
+  portadaDetail String
+  releaseDate Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  episodes    Episode[]
+  favorites   Favorite[]
+  categories  CategoryOnSerie[]
+}
+model Episode {
+  id          String   @id @default(cuid())
+  seriesId    String
+  seasonNumber Int
+  episodeNumber Int
+  title       String
+  description String
+  src         String
+  portadaEpisode String
+  duration    Int
+  intro_start Int
+  intro_end   Int
+  endCreditsStart Int
+  releaseDate DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  series       Serie  @relation(fields: [seriesId], references: [id], onDelete: Cascade)
+  watchHistory WatchHistory[]
+  @@unique([seriesId, seasonNumber, episodeNumber])
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  movies      CategoryOnMovie[]
+  series      CategoryOnSerie[]
+}
+
+model CategoryOnMovie {
+  movie      Movie    @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  movieId    String
+
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  categoryId String
+
+  @@id([categoryId, movieId])
+}
+
+model CategoryOnSerie {
+  Series    Serie     @relation(fields: [seriesId], references: [id], onDelete: Cascade)
+  seriesId    String
+
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  categoryId String
+
+  @@id([categoryId, seriesId])
+}
+
+model WatchHistory {
+  id        String   @id @default(cuid())
+  profileId    String
+  movieId   String?
+  episodeId String?
+  watchedAt DateTime @default(now())
+
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  movie     Movie?   @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  episode   Episode? @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+
+  @@unique([profileId, movieId, episodeId])
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  profileId    String
+  movieId   String?
+  serieId String?
+  createdAt DateTime @default(now())
+
+  profile   Profile     @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  movie     Movie?   @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  serie     Serie? @relation(fields: [serieId], references: [id], onDelete: Cascade)
+
+  @@unique([profileId, movieId, serieId])
+}
+
+model Profile {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  name      String
+  avatar    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  watchHistory  WatchHistory[]
+  favorites     Favorite[]
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+

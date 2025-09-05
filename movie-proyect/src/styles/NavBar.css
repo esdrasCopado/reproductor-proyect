@@ -1,0 +1,214 @@
+/* src/styles/NavBar.css */
+
+/* Variables CSS para facilitar el cambio de temas */
+:root {
+    --navbar-bg-color: #00050d; /* Fondo oscuro */
+    --link-color: #e0e0e0; /* Gris claro para el texto normal */
+    --link-hover-text-color: #1a1a1a; /* Color de texto cuando la "pastilla" está activa */
+    --hover-bg-color: #f0f0f0; /* Color de fondo de la pastilla al hacer hover */
+    --icon-color: #cccccc; /* Gris para iconos */
+    --border-color: rgba(255, 255, 255, 0.1);
+    --box-shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+.navbar {
+    background-color: var(--navbar-bg-color);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--link-color);
+    font-family: 'Segoe UI', 'Roboto', sans-serif;
+    box-shadow: 0 4px 15px var(--box-shadow-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .icon img {
+    height: 25px;
+    width: auto;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.navbar .icon img:hover {
+    transform: scale(1.07);
+    cursor: pointer;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.navbar ul li {
+    margin: 0 10px;
+}
+
+.navbar ul li a {
+    color: var(--link-color);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    border-radius: 25px;
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.navbar ul li a:hover {
+    background-color: var(--hover-bg-color);
+    color: var(--link-hover-text-color);
+}
+
+.navbar ul li a .nav-icon {
+    font-size: 20px;
+    color: var(--icon-color);
+    transition: color 0.3s ease-in-out;
+}
+
+.navbar ul li a:hover .nav-icon {
+    color: var(--link-hover-text-color);
+}
+
+.navbar ul li a::after {
+    display: none;
+}
+
+.navbar .main-nav {}
+
+.navbar .secondary-nav {
+    border-left: 1px solid var(--border-color);
+    padding-left: 20px;
+    margin-left: 20px;
+}
+
+/* NUEVOS ESTILOS PARA EL MENÚ HAMBURGUESA Y LA BARRA SUPERIOR EN MÓVIL */
+
+/* Botón de hamburguesa - inicialmente oculto */
+.hamburger-menu {
+    display: none; /* Oculto en pantallas grandes */
+    font-size: 30px;
+    cursor: pointer;
+    color: var(--link-color);
+    z-index: 1001; /* Asegura que esté por encima del menú */
+}
+
+/* Contenedor del menú en móvil */
+.mobile-menu-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    /* Oculto por defecto en móvil */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-out; /* Animación de despliegue */
+    background-color: var(--navbar-bg-color); /* Para que el fondo sea continuo */
+    box-shadow: 0 4px 15px var(--box-shadow-color);
+}
+
+/* Estado activo del menú móvil */
+.mobile-menu-container.is-open {
+    max-height: 500px; /* Suficientemente grande para contener todos los elementos */
+    /* Puedes usar una altura específica o js para calcularla */
+}
+
+/* Media Queries para responsividad */
+@media (max-width: 992px) {
+    .navbar {
+        flex-direction: row; /* Vuelve a ser fila para el logo y hamburguesa */
+        justify-content: space-between; /* Distribuye el logo y el icono */
+        align-items: center;
+        padding: 10px 15px; /* Ajusta el padding de la barra superior */
+        height: 60px; /* Altura fija para la barra superior en móvil */
+    }
+
+    /* Oculta los menús ul en pantallas pequeñas por defecto */
+    .navbar ul.main-nav,
+    .navbar ul.secondary-nav {
+        display: none;
+    }
+
+    /* Muestra el botón de hamburguesa */
+    .hamburger-menu {
+        display: block;
+    }
+
+    /* Ajusta el icono para que el logo quede a la izquierda y el menú a la derecha */
+    .navbar .icon {
+        margin-bottom: 0; /* Elimina el margen inferior que se añadió antes */
+        width: auto;
+        text-align: left; /* Alinea el logo a la izquierda */
+    }
+
+    .navbar .icon img {
+        margin: 0; /* Elimina el margin auto para centrar */
+        height: 30px; /* Un poco más grande el logo en móvil */
+    }
+
+    /* Estilos para los elementos del menú cuando está desplegado */
+    .mobile-menu-container ul {
+        flex-direction: column; /* Apila los elementos verticalmente */
+        width: 100%;
+        margin: 0;
+        padding: 0; /* Elimina padding que pueda afectar el ancho */
+        border-top: none; /* Elimina el borde superior que no va aquí */
+    }
+
+    .mobile-menu-container ul.secondary-nav {
+        border-left: none; /* Elimina el borde lateral */
+        padding-left: 0;
+        margin-left: 0;
+        border-top: 1px solid var(--border-color); /* Borde entre secciones */
+        padding-top: 10px;
+    }
+
+    .mobile-menu-container ul li {
+        margin: 0; /* Elimina margen horizontal */
+        width: 100%;
+        text-align: left; /* Alinea el texto a la izquierda */
+    }
+
+    .mobile-menu-container ul li a {
+        justify-content: flex-start; /* Alinea el contenido a la izquierda */
+        padding: 12px 20px; /* Más padding para facilitar el toque */
+        border-radius: 0; /* No necesitas bordes redondeados completos si ocupan todo el ancho */
+        background-color: transparent; /* Fondo transparente por defecto */
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* Separador sutil */
+    }
+
+    .mobile-menu-container ul li:last-child a {
+        border-bottom: none; /* No borde en el último elemento */
+    }
+
+    .mobile-menu-container ul li a:hover {
+        background-color: rgba(255, 255, 255, 0.1); /* Hover para cada pastilla */
+    }
+
+    /* Ajuste para el color de los iconos en el menú desplegado */
+    .mobile-menu-container ul li a .nav-icon {
+        color: var(--icon-color);
+    }
+    .mobile-menu-container ul li a:hover .nav-icon {
+        color: var(--link-hover-text-color);
+    }
+}
+
+/* Pequeño ajuste para pantallas muy pequeñas si la altura de 60px es demasiado grande */
+@media (max-width: 480px) {
+    .navbar {
+        height: 50px;
+        padding: 8px 10px;
+    }
+    .navbar .icon img {
+        height: 25px;
+    }
+    .hamburger-menu {
+        font-size: 25px;
+    }
+}

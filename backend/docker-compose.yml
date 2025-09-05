@@ -1,0 +1,49 @@
+
+
+services:
+  transcode-service:
+    build:
+      context: ./transcode-service
+      dockerfile: Dockerfile
+    command: node src/server.js
+    restart: always
+    container_name: transcode-service
+    volumes:
+      - ./videos:/usr/src/app/videos
+      - ./output:/usr/src/app/output
+    ports:
+      - "3002:3001"
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  transcode-worker:
+    build:
+      context: ./transcode-service
+      dockerfile: Dockerfile
+    command: node src/jobs/video.worker.js
+    restart: always
+    container_name: transcode-worker
+    env_file:
+       - .env
+    volumes:
+      - ./videos:/usr/src/app/videos
+      - ./output:/usr/src/app/output
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5

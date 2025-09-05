@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Prueba HLS</title>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+</head>
+<body>
+    <h1>Reproductor HLS</h1>
+    <video id="video" controls width="720" playsinline></video>
+    <br>
+    <button id="playBtn">Reproducir Video</button>
+
+    <script>
+        const video = document.getElementById('video');
+        const playBtn = document.getElementById('playBtn');
+        const manifestUrl = 'http://192.168.1.8:8000/1756720323978/playlist.m3u8';
+
+        // Setup the video source but DO NOT play it yet.
+        if (Hls.isSupported()) {
+            const hls = new Hls();
+            hls.loadSource(manifestUrl);
+            hls.attachMedia(video);
+            console.log("hls.js attached. Ready for user interaction.");
+        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+            // Native HLS support (Safari)
+            video.src = manifestUrl;
+            console.log("Native HLS support detected. Ready for user interaction.");
+        } else {
+            alert('Tu navegador no soporta HLS.');
+        }
+
+        // The key change: Only call play() when the button is clicked.
+        playBtn.addEventListener('click', () => {
+            console.log("Play button clicked.");
+            video.play().catch(e => {
+                console.error("Error al intentar reproducir el video:", e);
+            });
+        });
+    </script>
+</body>
+</html>

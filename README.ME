@@ -1,0 +1,33 @@
+# Reproductor Project Streaming
+
+Proyecto que combina un **frontend en React** y un **backend Node.js/NestJS** para la reproducción y transcodificación de videos, usando Redis y BullMQ para manejo de colas.
+
+---
+
+## Contenido del proyecto
+
+- `movie-proyect/` – Frontend en React con reproductor de video personalizado.
+- `backend/transcode-service/` – Servicio de transcodificación y worker para procesamiento de videos.
+- `backend/media-service/` – API en NestJS para manejar series, películas y usuarios.
+- `videos/` – Carpeta donde se colocan los videos originales.
+- `output/` – Carpeta donde se generan los videos transcodificados.
+
+---
+
+## Requisitos
+
+- Docker y Docker Compose
+- Node.js 18+
+- Git
+- Redis (opcional si usas Docker Compose)
+
+---
+
+## Instalación
+
+1. Clonar el repositorio:
+
+```bash
+git clone https://github.com/esdrasCopado/reproductor-project-streaming.git
+cd reproductor-project-streaming
+```

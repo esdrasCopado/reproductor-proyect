@@ -8,6 +8,8 @@ services:
     command: node src/server.js
     restart: always
     container_name: transcode-service
+    env_file:
+      - .env
     volumes:
       - ./videos:/usr/src/app/videos
       - ./output:/usr/src/app/output
